@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cycle circuit training 4e</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --fond:#F2F4F1; --surface:#fff; --encre:#17212B; --douce:#56616C; --trait:#D9DED8; --accent:#D2631C; }
+@media (prefers-color-scheme: dark) { :root { --fond:#121820; --surface:#1B232D; --encre:#E8ECEF; --douce:#9AA6B2; --trait:#2C3743; --accent:#F29A5C; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fond); color:var(--encre); font:400 16px/1.55 "Barlow", system-ui, sans-serif; }
+main { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+a { color:inherit; }
+.retour { font-size:14px; color:var(--douce); text-decoration:none; }
+h1 { font-family:"Barlow Condensed", sans-serif; font-size:42px; line-height:1.05; margin:10px 0 4px; }
+.sous { color:var(--douce); margin:0 0 24px; }
+h2 { font-family:"Barlow Condensed", sans-serif; font-size:26px; margin:30px 0 10px; }
+.cartes { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+.carte { background:var(--surface); border:1px solid var(--trait); border-left:5px solid var(--accent); border-radius:10px; padding:14px 16px; text-decoration:none; display:block; }
+.carte:hover { border-color:var(--accent); }
+.carte b { display:block; font-size:18px; }
+.carte span { color:var(--douce); font-size:14px; }
+.groupes { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.g { background:var(--surface); border:1px solid var(--trait); border-radius:10px; padding:10px 14px; text-decoration:none; }
+.g:hover { border-color:var(--accent); }
+.g b { display:block; } .g span { font-size:13px; color:var(--douce); }
+.guide { background:var(--surface); border:1px solid var(--trait); border-radius:12px; padding:6px 22px 18px; }
+.guide h2 { font-size:23px; border-bottom:2px solid var(--trait); padding-bottom:4px; }
+table { border-collapse:collapse; width:100%; margin:8px 0 14px; font-size:15px; }
+th, td { border:1px solid var(--trait); padding:6px 9px; text-align:left; vertical-align:top; }
+th { background:var(--fond); }
+.note { font-size:14px; color:var(--douce); }
+@media print { .retour, .cartes, .groupes, .noprint { display:none; } body { background:#fff; } .guide { border:none; } }
+</style></head><body><main>
+<a class="retour" href="../">← Mes applis EPS</a>
+<h1>🏋️ Cycle circuit training · 4e</h1>
+<p class="sous">4 séances clés en main (Tabata, AMRAP, EMOM, HIIT), 8 groupes de 3 ou 4 élèves en autonomie, scores collectifs et comparaison des équipes en fin de cycle.</p>
+
+<h2>Documents à imprimer</h2>
+<div class="cartes">
+ <a class="carte" href="Livret_circuit_training_4e_8_groupes.pdf" target="_blank"><b>📘 Livrets élèves · les 8 groupes</b><span>PDF A4, 128 pages (16 par groupe, 8 feuilles recto-verso)</span></a>
+ <a class="carte" href="Tableau_de_la_classe_A4.pdf" target="_blank"><b>🏆 Tableau de la classe</b><span>Affiche A4 paysage pour comparer les équipes à la fin du cycle</span></a>
+ <a class="carte" href="#guide"><b>🧑‍🏫 Guide du professeur</b><span>Organisation, rotation, matériel, scores (ci-dessous, imprimable)</span></a>
+</div>
+
+<h2>Un livret par groupe</h2>
+<div class="groupes"><a class="g" href="Livret_groupe_1.pdf" target="_blank"><b>Groupe 1</b><span>Tabata → AMRAP → EMOM → HIIT</span></a><a class="g" href="Livret_groupe_2.pdf" target="_blank"><b>Groupe 2</b><span>Tabata → AMRAP → EMOM → HIIT</span></a><a class="g" href="Livret_groupe_3.pdf" target="_blank"><b>Groupe 3</b><span>AMRAP → EMOM → HIIT → Tabata</span></a><a class="g" href="Livret_groupe_4.pdf" target="_blank"><b>Groupe 4</b><span>AMRAP → EMOM → HIIT → Tabata</span></a><a class="g" href="Livret_groupe_5.pdf" target="_blank"><b>Groupe 5</b><span>EMOM → HIIT → Tabata → AMRAP</span></a><a class="g" href="Livret_groupe_6.pdf" target="_blank"><b>Groupe 6</b><span>EMOM → HIIT → Tabata → AMRAP</span></a><a class="g" href="Livret_groupe_7.pdf" target="_blank"><b>Groupe 7</b><span>HIIT → Tabata → AMRAP → EMOM</span></a><a class="g" href="Livret_groupe_8.pdf" target="_blank"><b>Groupe 8</b><span>HIIT → Tabata → AMRAP → EMOM</span></a></div>
+<p class="note">Chaque livret porte le numéro du groupe et ses 4 ateliers dans son ordre de passage.</p>
+
+<h2 id="guide">Guide du professeur</h2>
+<p class="noprint note">Pour l'imprimer : Ctrl + P (seul le guide est imprimé).</p>
+<div class="guide"><p>Ce guide est pour toi seulement. Les élèves travaillent avec le <strong>livret d'entraînement</strong> (PDF A4, un livret nominatif par groupe). Le livret contient la page de garde (noms, organisation, sécurité, ressenti), puis pour chaque séance une fiche atelier, une page de suivi des résultats et le descriptif des exercices. Il se termine par un bilan d'équipe et un bilan individuel. La page 2, « Notre équipe », pose les règles du jeu collectif.</p>
+<h2>Avant la première séance</h2>
+<ul>
+<li><strong>Imprimer les livrets</strong> : 16 pages par groupe, soit 8 feuilles en recto-verso. Chaque livret porte déjà le numéro du groupe et ses 4 ateliers dans le bon ordre.</li>
+<li><strong>Former les 8 groupes</strong> de 3 ou 4 élèves. Mets ton groupe difficile en <strong>G1</strong> : tu le suis d'atelier en atelier, et il commence par le Tabata, l'atelier que tu lances toi-même.</li>
+<li><strong>Préparer les repères</strong> : 16 plots, cerceaux ou feuilles numérotées de 1 à 4 (4 postes × 2 groupes, pour l'EMOM et le HIIT).</li>
+<li><strong>Mettre une cible au mur</strong> pour le wall ball : deux bandes de scotch à 2 m et 2,5 m de haut, une par groupe.</li>
+<li><strong>Préparer la musique Tabata</strong> sur un téléphone ou une tablette relié(e) à l'enceinte. Les morceaux « Tabata songs » de 4 min sur YouTube ou Spotify donnent déjà les signaux 20 s / 10 s.</li>
+<li><strong>Prévoir 5 min de plus à la séance 1</strong> pour présenter le livret, les 3 rôles (athlète, juge, maître du temps), le nom d'équipe et le contrat.</li>
+</ul>
+<h2>Déroulé d'une leçon de 55 min (≈ 40 min utiles)</h2>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Durée</th>
+<th>Qui fait quoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Échauffement commun</td>
+<td>8 min</td>
+<td>Toute la classe avec toi (voir plus bas)</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>2 min</td>
+<td>Chaque groupe ouvre son livret, prend le matériel indiqué et l'installe</td>
+</tr>
+<tr>
+<td>Travail en atelier</td>
+<td>27 min</td>
+<td>Les groupes sont autonomes, sauf les 2 groupes du Tabata qui travaillent ensemble</td>
+</tr>
+<tr>
+<td>Fin</td>
+<td>3 min</td>
+<td>Ressenti écrit, rangement, étirements avec toi, livrets ramassés</td>
+</tr>
+</tbody>
+</table>
+<h2>Comment les groupes s'organisent</h2>
+<p>Dans l'AMRAP, l'EMOM et le HIIT, chaque groupe travaille seul, avec son propre matériel, à côté de l'autre groupe de l'atelier.</p>
+<table>
+<thead>
+<tr>
+<th>Taille du groupe</th>
+<th>Organisation</th>
+<th>Temps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Groupe de 4</td>
+<td>2 passages : 2 athlètes + 2 juges (l'un tient aussi le chrono), puis on échange</td>
+<td>2 × (8 min + 1 min de notes) = 18 min, puis le défi bonus gainage</td>
+</tr>
+<tr>
+<td>Groupe de 3</td>
+<td>3 passages : 1 athlète + 1 juge + 1 maître du temps, puis on tourne</td>
+<td>3 × (8 min + 1 min de notes) = 27 min</td>
+</tr>
+<tr>
+<td>Tabata (2 groupes ensemble)</td>
+<td>Passage 1 : le groupe au plus petit numéro est athlète, l'autre juge. Passage 2 : on échange</td>
+<td>2 × (9 min + 2 min) = 22 min</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque élève est donc athlète une fois par séance, pendant 8 à 9 min d'effort. Au Tabata, le juge écrit les scores dans le livret du groupe de l'athlète. L'élève en plus devient « responsable musique ».</p>
+<h2>Scores collectifs, cohésion et comparaison finale</h2>
+<p>Tous les scores sont collectifs : chaque répétition d'un élève fait monter le score de son équipe, donc l'entraide est payante. À chaque séance, l'équipe obtient un <strong>score collectif</strong> et un <strong>bonus cohésion sur 4</strong>. À la fin des 4 séances, tu compares les 8 équipes sur l'affiche « Tableau de la classe ».</p>
+<table>
+<thead>
+<tr>
+<th>Atelier</th>
+<th>Score collectif = total du groupe ÷ nombre d'athlètes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TABATA</td>
+<td>Répétitions Tabata 1 + Tabata 2 de chaque athlète</td>
+</tr>
+<tr>
+<td>AMRAP</td>
+<td>Répétitions totales : tours × reps d'un tour (Facile 20, Normal 30, Difficile 40) + reps en plus</td>
+</tr>
+<tr>
+<td>EMOM</td>
+<td>Minutes réussies (sur 8) de chaque athlète</td>
+</tr>
+<tr>
+<td>HIIT</td>
+<td>Répétitions tour 1 + tour 2 de chaque athlète</td>
+</tr>
+</tbody>
+</table>
+<p>La moyenne met les équipes de 3 et de 4 à égalité. Chaque équipe est comparée aux autres sur le même atelier, donc avec la même unité.</p>
+<p><strong>Bonus cohésion (1 point par case, coché par le groupe, tu peux retirer un point)</strong> :</p>
+<ul>
+<li>tout le groupe a installé et rangé le matériel, à temps ;</li>
+<li>chaque athlète a été encouragé du début à la fin ;</li>
+<li>chaque rôle a été tenu sérieusement (juges honnêtes, chrono clair) ;</li>
+<li>aucune règle de sécurité n'a été oubliée.</li>
+</ul>
+<p><strong>Comparaison finale (sur 48 points)</strong> : dans chaque atelier, la meilleure moyenne rapporte 8 points, la 2e 7 points… et la 8e 1 point (32 points au maximum). On y ajoute la cohésion (16 points au maximum). La cohésion pèse ainsi un tiers du total : une équipe soudée peut battre une équipe plus forte physiquement.</p>
+<p><strong>Pour souder les équipes, le livret prévoit aussi :</strong></p>
+<ul>
+<li>un <strong>nom d'équipe et une devise</strong>, choisis à la séance 1 ;</li>
+<li>un <strong>contrat d'équipe</strong> signé (encourager, le juge-coach qui donne un conseil, un niveau choisi honnêtement, ranger ensemble, une règle inventée par le groupe) ;</li>
+<li>un <strong>capitaine du jour</strong>, différent à chaque séance, qui lit la fiche, vérifie le matériel et calcule le score collectif ;</li>
+<li>un <strong>défi bonus d'équipe</strong> de gainage (somme des temps) pour les groupes qui finissent plus tôt.</li>
+</ul>
+<p>Conseil : ramasse les livrets à chaque fin de séance et vérifie rapidement le bonus cohésion, surtout celui de ton groupe difficile : c'est ton meilleur levier pour le faire progresser.</p>
+<h2>Rotation des 8 groupes sur 4 leçons</h2>
+<table>
+<thead>
+<tr>
+<th>Atelier</th>
+<th>Leçon 1</th>
+<th>Leçon 2</th>
+<th>Leçon 3</th>
+<th>Leçon 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TABATA</td>
+<td>G1 + G2</td>
+<td>G7 + G8</td>
+<td>G5 + G6</td>
+<td>G3 + G4</td>
+</tr>
+<tr>
+<td>AMRAP</td>
+<td>G3 + G4</td>
+<td>G1 + G2</td>
+<td>G7 + G8</td>
+<td>G5 + G6</td>
+</tr>
+<tr>
+<td>EMOM</td>
+<td>G5 + G6</td>
+<td>G3 + G4</td>
+<td>G1 + G2</td>
+<td>G7 + G8</td>
+</tr>
+<tr>
+<td>HIIT</td>
+<td>G7 + G8</td>
+<td>G5 + G6</td>
+<td>G3 + G4</td>
+<td>G1 + G2</td>
+</tr>
+</tbody>
+</table>
+<h2>Répartition du matériel (fixe d'une leçon à l'autre)</h2>
+<p>Le matériel ne bouge pas : seuls les élèves changent d'atelier. Chaque groupe trouve dans son livret la liste de ce qu'il doit prendre.</p>
+<table>
+<thead>
+<tr>
+<th>Atelier</th>
+<th>Total sur l'atelier</th>
+<th>Pour chaque groupe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TABATA</td>
+<td>4 medecine balls, la caisse en bois, l'enceinte, 4 tapis</td>
+<td>Matériel partagé par les 2 groupes</td>
+</tr>
+<tr>
+<td>AMRAP</td>
+<td>4 kettlebells 6 kg, 4 box, 4 tapis, 2 chronos</td>
+<td>2 kettlebells, 2 box, 2 tapis, 1 chrono</td>
+</tr>
+<tr>
+<td>EMOM</td>
+<td>2 wall balls 6 kg, 2 élastiques, 2 tapis, 8 repères, 2 chronos</td>
+<td>1 wall ball, 1 élastique, 1 tapis, 4 repères, 1 chrono</td>
+</tr>
+<tr>
+<td>HIIT</td>
+<td>2 cordes à sauter, 4 medecine balls, 2 élastiques, 2 tapis, 8 repères, 2 chronos</td>
+<td>1 corde, 2 medecine balls, 1 élastique, 1 tapis, 4 repères, 1 chrono</td>
+</tr>
+</tbody>
+</table>
+<p>Les 8 medecine balls et les 4 élastiques sont tous utilisés. Les 2 cordes en plus peuvent servir à l'échauffement. Au HIIT, les 2 athlètes partent des postes 1 et 3 : ils ne se retrouvent jamais en même temps sur les deux postes medecine ball.</p>
+<h2>Échauffement commun (8 min, mené par toi)</h2>
+<ol>
+<li><strong>Footing (2 min)</strong> : course lente, on doit pouvoir parler.</li>
+<li><strong>Mobilisation articulaire (2 min)</strong> : 10 rotations de chevilles, genoux, hanches, bras avant/arrière, buste.</li>
+<li><strong>Éducatifs de course (2 min)</strong> : talons-fesses, montées de genoux, pas chassés, aller-retour.</li>
+<li><strong>Activation (2 min)</strong> : 10 squats lents, 10 jumping jacks, 20 s de gainage, 5 pompes sur les genoux.</li>
+</ol>
+<h2>Retour au calme (3 min, mené par toi)</h2>
+<p>Marche lente 1 min, puis 20 s par étirement, sans à-coups : quadriceps, ischio-jambiers, mollets, épaules.</p>
+<h2>Cadrer le groupe difficile</h2>
+<ul>
+<li><strong>Tu restes avec lui à chaque séance</strong>. Il a le même livret que les autres : c'est toi qui fais la lecture de la fiche avec lui.</li>
+<li><strong>Remplis toi-même le tableau « Qui fait quoi ? »</strong> au début de l'atelier. Un élève occupé à compter et noter décroche moins.</li>
+<li><strong>Une consigne à la fois</strong> : lis l'exercice, fais-le montrer une fois, puis lance le chrono.</li>
+<li><strong>Un rituel fixe</strong> : même déroulé, même signal à chaque leçon.</li>
+<li><strong>Le score comme contrat</strong> : le résultat noté devient l'objectif à battre au prochain cycle.</li>
+<li><strong>Règle de sécurité non négociable</strong> (écrite dans le livret) : au premier manquement, l'élève devient juge jusqu'à la fin du passage.</li>
+</ul>
+<h2>Suggestions pour la suite et l'évaluation</h2>
+<ul>
+<li><strong>Fil rouge</strong> : « Je connais mes capacités et je règle mon effort ». C'est pour ça que les élèves notent leur ressenti (objectif : entre 6 et 8 sur 10).</li>
+<li><strong>Pistes d'évaluation</strong> : progression des scores, justesse du rôle de juge (comptage honnête, critères respectés), cohérence entre le ressenti et le niveau choisi, autonomie du groupe (grille en dernière page du livret).</li>
+<li><strong>Après les 4 leçons</strong> : 2 leçons pour refaire 2 ateliers au choix et battre son score, puis une leçon où chaque groupe construit son propre circuit.</li>
+<li><strong>Wall ball 6 kg</strong> : c'est lourd pour certains élèves de 4e. Le niveau facile du livret prévoit une cible à 2 m et moins de lancers. Surveille ce poste à la première rotation.</li>
+</ul></div>
+</main></body></html>
