@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau de la classe · Circuit training 4e</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* Même projet Firebase que l'appli Ultimate. Données sous circuit4e/<code de classe>. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBJvHNw7NyVrwKSWe2zfWGFlR1opPvyS04",
+  authDomain: "ultimate-ffef8.firebaseapp.com",
+  databaseURL: "https://ultimate-ffef8-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "ultimate-ffef8",
+  storageBucket: "ultimate-ffef8.firebasestorage.app",
+  messagingSenderId: "768398082951",
+  appId: "1:768398082951:web:f66a190a9c30f65ec38922"
+};
+</script>
+<style>
+:root{
+  --fond:#F2F4F1; --surface:#fff; --encre:#17212B; --douce:#56616C; --trait:#D9DED8;
+  --tabata:#d9480f; --amrap:#1864ab; --emom:#2b8a3e; --hiit:#862e9c; --or:#C99A00; --focus:#1E5DBA;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --fond:#121820; --surface:#1B232D; --encre:#E8ECEF; --douce:#9AA6B2; --trait:#2C3743;
+    --tabata:#F29A5C; --amrap:#6FA3F0; --emom:#5CC58A; --hiit:#C49BE0; --or:#E6C04A; --focus:#6FA3F0; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 16px/1.45 "Barlow",system-ui,sans-serif}
+main{max-width:1150px;margin:0 auto;padding:18px 16px 60px}
+a{color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.retour{font-size:14px;color:var(--douce);text-decoration:none}
+h1{font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1.05;margin:6px 0 2px}
+.sous{color:var(--douce);margin:0 0 14px;font-size:15px}
+.statut{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--trait);background:var(--surface);white-space:nowrap}
+.statut.ok{border-color:var(--emom);color:var(--emom)}
+.statut.local{border-color:var(--or);color:var(--or)}
+.onglets{display:flex;gap:6px;margin:10px 0 16px;flex-wrap:wrap}
+.onglets button,.lecons button{font:600 16px "Barlow",sans-serif;padding:9px 16px;border-radius:10px;border:1px solid var(--trait);background:var(--surface);color:var(--encre);cursor:pointer}
+.onglets button[aria-selected=true],.lecons button[aria-selected=true]{background:var(--encre);color:var(--surface);border-color:var(--encre)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lecons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.lecons .lab{font-weight:700;margin-right:4px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.carte{background:var(--surface);border:1px solid var(--trait);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.carte h3{margin:0;font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.carte h3 .eq{font-weight:500;font-size:14px;color:var(--douce);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atelier{display:inline-block;font-weight:700;font-size:13px;color:#fff;background:var(--c);border-radius:6px;padding:1px 8px;margin:6px 0 8px}
+.carte label{display:block;font-size:14px;color:var(--douce);margin-bottom:3px}
+.carte input[type=number]{width:100%;font:600 22px "Barlow",sans-serif;padding:6px 10px;border:1px solid var(--trait);border-radius:8px;background:var(--fond);color:var(--encre)}
+.unite{font-size:12px;color:var(--douce);margin-top:2px}
+.coh{display:flex;gap:4px;margin-top:4px}
+.coh button{flex:1;font:700 17px "Barlow",sans-serif;padding:7px 0;border:1px solid var(--trait);border-radius:8px;background:var(--fond);color:var(--encre);cursor:pointer}
+.coh button.on{background:var(--c);border-color:var(--c);color:#fff}
+.champ{margin-top:10px}
+.fait{font-size:13px;color:var(--emom);font-weight:600;margin-top:8px;min-height:18px}
+table{border-collapse:collapse;width:100%;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--trait);padding:8px 8px;text-align:center}
+th{font-size:13px;background:var(--fond)}
+th.at{color:#fff}
+td.nom{text-align:left;font-weight:600}
+td.tot{font-weight:800;font-size:20px}
+td.rang{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700}
+tr.r1 td.rang{color:var(--or)}
+.pts{font-weight:700}
+.vide{color:var(--douce)}
+.scroll{overflow-x:auto}
+.equipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.equipes label{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--trait);border-radius:10px;padding:8px 10px;font-weight:700}
+.equipes input{flex:1;min-width:0;font:500 16px "Barlow",sans-serif;padding:6px 8px;border:1px solid var(--trait);border-radius:8px;background:var(--fond);color:var(--encre)}
+.outils{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.outils button,.outils label.btn{font:600 14px "Barlow",sans-serif;padding:8px 12px;border-radius:8px;border:1px solid var(--trait);background:var(--surface);color:var(--encre);cursor:pointer}
+.outils .danger{color:#c92a2a;border-color:#e4a0a0}
+.note{font-size:14px;color:var(--douce);margin-top:10px}
+.regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px;font-size:14px}
+.regles div{background:var(--surface);border:1px solid var(--trait);border-radius:10px;padding:10px 12px}
+.podium{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.podium div{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--trait);border-radius:12px;padding:10px 14px}
+.podium b{font-family:"Barlow Condensed",sans-serif;font-size:28px;display:block}
+.classe{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--douce)}
+.classe input{width:90px;font:600 14px "Barlow",sans-serif;padding:4px 6px;border:1px solid var(--trait);border-radius:6px;background:var(--surface);color:var(--encre)}
+body.projection main{max-width:none}
+body.projection .noproj{display:none}
+body.projection table{font-size:20px}
+body.projection td.tot{font-size:30px}
+body.projection td.rang{font-size:34px}
+@media print{ .noprint,.onglets,.outils{display:none!important} body{background:#fff} #vue-saisie,#vue-equipes{display:none!important} #vue-classement{display:block!important} }
+</style>
+</head>
+<body>
+<main>
+<div class="top noproj">
+  <a class="retour" href="./">← Cycle circuit training 4e</a>
+  <div class="classe noprint">Classe <input id="code" maxlength="20" aria-label="Code de la classe"> <span id="statut" class="statut">Connexion…</span></div>
+</div>
+<h1>🏆 Tableau de la classe</h1>
+<p class="sous noproj">À la fin de chaque séance, saisis pour chaque équipe son score collectif et son bonus cohésion. Les points et le classement se calculent tout seuls.</p>
+
+<div class="onglets noproj" role="tablist">
+  <button role="tab" data-vue="saisie" aria-selected="true">✏️ Saisie</button>
+  <button role="tab" data-vue="classement" aria-selected="false">🏆 Classement</button>
+  <button role="tab" data-vue="equipes" aria-selected="false">👥 Noms d'équipes</button>
+</div>
+
+<section id="vue-saisie">
+  <div class="lecons" role="group" aria-label="Leçon"><span class="lab">Leçon :</span></div>
+  <div class="grille" id="grille"></div>
+  <p class="note">L'atelier de chaque équipe est déduit de la rotation (le même que dans les livrets). Tout est enregistré dès que tu tapes.</p>
+</section>
+
+<section id="vue-classement" hidden>
+  <div class="podium" id="podium"></div>
+  <div class="scroll"><table id="tab"></table></div>
+  <div class="regles">
+    <div><b>Score collectif</b> : la moyenne des athlètes de l'équipe sur l'atelier (total du groupe ÷ nombre d'athlètes), recopiée du livret.</div>
+    <div><b>Points</b> : dans chaque atelier, le meilleur score collectif rapporte 8 points, le 2e 7 points… le 8e 1 point. En cas d'égalité, les équipes ont les mêmes points.</div>
+    <div><b>Total /48</b> : les points des 4 ateliers (32 au maximum) + la cohésion (16 au maximum). Tant que toutes les équipes ne sont pas passées sur un atelier, ses points sont provisoires.</div>
+  </div>
+  <div class="outils noprint">
+    <button id="proj">📺 Mode projection</button>
+    <button onclick="window.print()">🖨️ Imprimer</button>
+  </div>
+</section>
+
+<section id="vue-equipes" hidden>
+  <div class="equipes" id="equipes"></div>
+  <p class="note">Les noms choisis par les équipes à la séance 1 (page « Notre équipe » du livret).</p>
+</section>
+
+<div class="outils noprint noproj">
+  <button id="export">⬇️ Sauvegarder (fichier)</button>
+  <label class="btn">⬆️ Restaurer un fichier<input type="file" id="import" accept=".json" hidden></label>
+  <button id="reset" class="danger">🗑️ Tout effacer</button>
+</div>
+<p class="note noproj noprint" id="aide-synchro"></p>
+</main>
+
+<script>
+const ATELIERS = ["TABATA","AMRAP","EMOM","HIIT"];
+const COUL = {TABATA:"var(--tabata)",AMRAP:"var(--amrap)",EMOM:"var(--emom)",HIIT:"var(--hiit)"};
+const UNITE = {TABATA:"moyenne de répétitions (Tabata 1 + 2)",AMRAP:"moyenne de répétitions",EMOM:"moyenne de minutes réussies (sur 8)",HIIT:"moyenne de répétitions (tour 1 + 2)"};
+const ROTATION = {1:["TABATA","AMRAP","EMOM","HIIT"],2:["TABATA","AMRAP","EMOM","HIIT"],3:["AMRAP","EMOM","HIIT","TABATA"],4:["AMRAP","EMOM","HIIT","TABATA"],
+                  5:["EMOM","HIIT","TABATA","AMRAP"],6:["EMOM","HIIT","TABATA","AMRAP"],7:["HIIT","TABATA","AMRAP","EMOM"],8:["HIIT","TABATA","AMRAP","EMOM"]};
+const G = [1,2,3,4,5,6,7,8];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- état ---------- */
+// data = { equipes: {"1":"Les Titans",...}, scores: {"1": {"TABATA": {s: 85.5, c: 3}, ...}, ...} }
+let data = {equipes:{}, scores:{}};
+let lecon = 1, vue = "saisie";
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k,v); } catch(e) {} };
+const sanit = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9-]/g,"").slice(0,20) || "4e";
+let code = sanit(new URLSearchParams(location.hash.slice(1)).get("classe") || lsGet("c4e_code") || "4e");
+const cleLocale = () => "c4e_data_" + code;
+
+function chargerLocal(){ try { data = JSON.parse(lsGet(cleLocale())) || {equipes:{},scores:{}}; } catch(e){ data = {equipes:{},scores:{}}; } data.equipes ||= {}; data.scores ||= {}; }
+function sauverLocal(){ lsSet(cleLocale(), JSON.stringify(data)); }
+
+/* ---------- synchro Firebase (si possible) ---------- */
+let db = null, refClasse = null, enLigne = false;
+function statut(txt, cls){ const s = $("#statut"); s.textContent = txt; s.className = "statut " + (cls||""); }
+function aide(txt){ $("#aide-synchro").textContent = txt; }
+function brancher(){
+  if (refClasse) refClasse.off();
+  chargerLocal(); rendre();
+  if (!db) { statut("Sur cet appareil", "local"); aide("Synchronisation indisponible : les scores sont enregistrés dans ce navigateur. Pense à « Sauvegarder (fichier) »."); return; }
+  refClasse = db.ref("circuit4e/" + code);
+  refClasse.on("value", snap => {
+    const v = snap.val();
+    if (v) { data = {equipes: v.equipes || {}, scores: v.scores || {}}; sauverLocal(); rendre(); }
+    else if (Object.keys(data.scores).length || Object.keys(data.equipes).length) { refClasse.set(data).catch(()=>{}); }
+    statut("✓ Synchronisé", "ok"); enLigne = true;
+    aide("Synchronisé : les scores saisis ici apparaissent sur tous les appareils qui ouvrent cette page avec la classe « " + code + " ».");
+  }, err => {
+    enLigne = false; statut("Sur cet appareil", "local");
+    aide("La base en ligne a refusé l'accès (" + (err && err.code || "erreur") + ") : les scores sont enregistrés dans ce navigateur seulement. Pense à « Sauvegarder (fichier) ».");
+  });
+}
+function ecrire(chemin, valeur){
+  // chemin : tableau de clés
+  let o = data; for (let i = 0; i < chemin.length - 1; i++) { o[chemin[i]] ||= {}; o = o[chemin[i]]; }
+  if (valeur === null || valeur === "") delete o[chemin.at(-1)]; else o[chemin.at(-1)] = valeur;
+  sauverLocal();
+  if (db && refClasse) refClasse.child(chemin.join("/")).set(valeur === "" ? null : valeur).catch(()=>{});
+}
+try {
+  if (window.firebase && FIREBASE_CONFIG) { db = firebase.initializeApp(FIREBASE_CONFIG, "circuit4e").database(); }
+} catch(e) { db = null; }
+
+/* ---------- calculs ---------- */
+function sc(g, a){ const v = data.scores?.[g]?.[a]; return v && typeof v.s === "number" ? v.s : null; }
+function coh(g, a){ const v = data.scores?.[g]?.[a]; return v && typeof v.c === "number" ? v.c : null; }
+function points(a){
+  const res = {}; const vals = G.map(g => [g, sc(g,a)]).filter(x => x[1] !== null);
+  vals.forEach(([g,v]) => { const mieux = vals.filter(x => x[1] > v).length; res[g] = 8 - mieux; });
+  return {res, complet: vals.length === 8};
+}
+function classement(){
+  const P = {}; ATELIERS.forEach(a => P[a] = points(a));
+  const lignes = G.map(g => {
+    const pts = ATELIERS.reduce((t,a) => t + (P[a].res[g] || 0), 0);
+    const c = ATELIERS.reduce((t,a) => t + (coh(g,a) || 0), 0);
+    return {g, pts, c, tot: pts + c};
+  });
+  const tri = [...lignes].sort((x,y) => y.tot - x.tot || y.c - x.c || x.g - y.g);
+  tri.forEach(l => l.rang = 1 + lignes.filter(m => m.tot > l.tot).length);
+  return {P, tri};
+}
+const nomEq = g => data.equipes?.[g] ? esc(data.equipes[g]) : "";
+const fmt = v => v === null ? "" : (Math.round(v*10)/10).toString().replace(".", ",");
+
+/* ---------- rendu ---------- */
+function rendreLecons(){
+  const box = $(".lecons");
+  box.querySelectorAll("button").forEach(b => b.remove());
+  [1,2,3,4].forEach(n => {
+    const b = document.createElement("button");
+    b.textContent = "Leçon " + n; b.setAttribute("aria-selected", n === lecon);
+    b.onclick = () => { lecon = n; lsSet("c4e_lecon", n); rendre(); };
+    box.appendChild(b);
+  });
+}
+function rendreSaisie(){
+  const grille = $("#grille");
+  const actif = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.g : null;
+  if (actif && grille.contains(document.activeElement)) { // ne pas reconstruire pendant la frappe : on met à jour l'état « fait » seulement
+    G.forEach(g => { const f = grille.querySelector(`[data-fait="${g}"]`); if (f) f.textContent = etatFait(g); });
+    return;
+  }
+  grille.innerHTML = G.map(g => {
+    const a = ROTATION[g][lecon-1], s = sc(g,a), c = coh(g,a);
+    return `<div class="carte" style="--c:${COUL[a]}">
+      <h3>Groupe ${g} <span class="eq">${nomEq(g)}</span></h3>
+      <span class="atelier">${a}</span>
+      <label for="s${g}">Score collectif</label>
+      <input type="number" id="s${g}" inputmode="decimal" step="0.1" min="0" data-g="${g}" data-a="${a}" value="${s ?? ""}" placeholder="—">
+      <div class="unite">${UNITE[a]}</div>
+      <div class="champ"><label>Bonus cohésion</label>
+        <div class="coh" role="group" aria-label="Bonus cohésion groupe ${g}">${[0,1,2,3,4].map(n => `<button data-g="${g}" data-a="${a}" data-c="${n}" class="${c===n?"on":""}" aria-pressed="${c===n}">${n}</button>`).join("")}</div></div>
+      <div class="fait" data-fait="${g}">${etatFait(g)}</div>
+    </div>`;
+  }).join("");
+}
+function etatFait(g){ const a = ROTATION[g][lecon-1]; return sc(g,a) !== null && coh(g,a) !== null ? "✓ Saisi" : ""; }
+function rendreClassement(){
+  const {P, tri} = classement();
+  const tete = `<tr><th rowspan="2">Rang</th><th rowspan="2">Équipe</th>${ATELIERS.map(a => `<th colspan="2" class="at" style="background:${COUL[a]}">${a}${P[a].complet ? "" : " *"}</th>`).join("")}<th rowspan="2">Cohésion<br>/16</th><th rowspan="2">TOTAL<br>/48</th></tr>
+    <tr>${ATELIERS.map(() => `<th>Score</th><th>Pts</th>`).join("")}</tr>`;
+  const corps = tri.map(l => `<tr class="r${l.rang}"><td class="rang">${l.rang}</td><td class="nom">G${l.g} ${nomEq(l.g) ? "· " + nomEq(l.g) : ""}</td>
+      ${ATELIERS.map(a => { const s = sc(l.g,a); return s === null ? `<td class="vide">—</td><td class="vide">—</td>` : `<td>${fmt(s)}</td><td class="pts">${P[a].res[l.g]}</td>`; }).join("")}
+      <td>${l.c}</td><td class="tot">${l.tot}</td></tr>`).join("");
+  $("#tab").innerHTML = tete + corps;
+  const top = tri.filter(l => l.tot > 0).slice(0,3);
+  const med = ["🥇","🥈","🥉"];
+  $("#podium").innerHTML = top.length ? top.map((l,i) => `<div><span>${med[i]} ${l.rang}${l.rang===1?"er":"e"}</span><b>G${l.g} ${nomEq(l.g)}</b>${l.tot} pts · cohésion ${l.c}/16</div>`).join("")
+    + (ATELIERS.some(a => !P[a].complet) ? `<p class="note" style="width:100%;margin:0">* Atelier pas encore fait par toutes les équipes : points provisoires.</p>` : "") : `<p class="note">Aucun score saisi pour l'instant.</p>`;
+}
+function rendreEquipes(){
+  const box = $("#equipes");
+  if (box.contains(document.activeElement)) return;
+  box.innerHTML = G.map(g => `<label>G${g}<input data-eq="${g}" maxlength="30" value="${nomEq(g)}" placeholder="Nom d'équipe"></label>`).join("");
+}
+function rendre(){
+  $("#code").value = code;
+  document.querySelectorAll(".onglets button").forEach(b => b.setAttribute("aria-selected", b.dataset.vue === vue));
+  ["saisie","classement","equipes"].forEach(v => $("#vue-" + v).hidden = v !== vue);
+  rendreLecons(); rendreSaisie(); rendreClassement(); rendreEquipes();
+}
+
+/* ---------- événements ---------- */
+document.querySelectorAll(".onglets button").forEach(b => b.onclick = () => { vue = b.dataset.vue; rendre(); });
+$("#grille").addEventListener("input", e => {
+  const t = e.target; if (!t.matches("input[type=number]")) return;
+  const v = t.value.trim() === "" ? null : Number(t.value.replace(",", "."));
+  if (v !== null && !isFinite(v)) return;
+  ecrire(["scores", t.dataset.g, t.dataset.a, "s"], v);
+  rendreClassement(); rendreSaisie();
+});
+$("#grille").addEventListener("focusout", () => setTimeout(rendreSaisie, 0));
+$("#grille").addEventListener("click", e => {
+  const b = e.target.closest(".coh button"); if (!b) return;
+  const g = b.dataset.g, a = b.dataset.a, n = Number(b.dataset.c);
+  ecrire(["scores", g, a, "c"], coh(g,a) === n ? null : n);
+  b.blur(); rendreSaisie(); rendreClassement();
+});
+$("#equipes").addEventListener("input", e => { const t = e.target; if (t.dataset.eq) { ecrire(["equipes", t.dataset.eq], t.value.trim().slice(0,30)); rendreSaisie(); rendreClassement(); } });
+$("#equipes").addEventListener("focusout", () => setTimeout(rendreEquipes, 0));
+$("#code").addEventListener("change", e => { code = sanit(e.target.value); lsSet("c4e_code", code); history.replaceState(null, "", "#classe=" + code); brancher(); });
+$("#proj").onclick = () => { document.body.classList.toggle("projection"); $("#proj").textContent = document.body.classList.contains("projection") ? "↩️ Quitter la projection" : "📺 Mode projection"; };
+$("#export").onclick = () => {
+  const blob = new Blob([JSON.stringify({classe: code, date: new Date().toISOString(), ...data}, null, 2)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `circuit-training-${code}-${new Date().toISOString().slice(0,10)}.json`; a.click();
+};
+$("#import").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { const v = JSON.parse(t); data = {equipes: v.equipes || {}, scores: v.scores || {}}; sauverLocal(); if (db && refClasse) refClasse.set(data).catch(()=>{}); rendre(); })
+   .catch(() => aide("Ce fichier n'a pas pu être lu."));
+  e.target.value = "";
+};
+let resetArme = null;
+$("#reset").onclick = () => {
+  const b = $("#reset");
+  if (!resetArme) { b.textContent = "⚠️ Cliquer encore pour tout effacer"; resetArme = setTimeout(() => { resetArme = null; b.textContent = "🗑️ Tout effacer"; }, 4000); return; }
+  clearTimeout(resetArme); resetArme = null; b.textContent = "🗑️ Tout effacer";
+  data = {equipes:{}, scores:{}}; sauverLocal(); if (db && refClasse) refClasse.remove().catch(()=>{}); rendre();
+};
+
+lecon = Number(lsGet("c4e_lecon")) || 1;
+if (location.hash.includes("projection")) { vue = "classement"; document.body.classList.add("projection"); }
+brancher();
+</script>
+</body>
+</html>
