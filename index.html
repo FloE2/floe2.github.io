@@ -2,6 +2,48 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<!-- ====== Code d'accès : la page reste cachée tant que le code n'a pas été saisi sur cet appareil ====== -->
+<script>
+(function () {
+  var H = 'eb5af8ab99b55cda453f70e6a92c7b327bd8f76f49ff6a81c18ade4c26690057', ok = false;
+  try { ok = localStorage.getItem('eps_dash_ok') === H; } catch (e) {}
+  if (ok) return;
+  document.documentElement.classList.add('verrou');
+  async function sha(t) {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  }
+  window.ouvrirDashboard = async function (ev) {
+    ev.preventDefault();
+    var inp = document.getElementById('verrouCode'), msg = document.getElementById('verrouMsg');
+    if (await sha(inp.value.trim()) === H) {
+      try { localStorage.setItem('eps_dash_ok', H); } catch (e) {}
+      document.getElementById('verrou').remove();
+      document.documentElement.classList.remove('verrou');
+    } else { msg.textContent = 'Code incorrect.'; inp.value = ''; inp.focus(); }
+    return false;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var d = document.createElement('div');
+    d.id = 'verrou';
+    d.innerHTML = '<form onsubmit="return ouvrirDashboard(event)"><div style="font-size:40px">🔒</div>' +
+      '<h1>Accès réservé</h1><input id="verrouCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code" required>' +
+      '<button type="submit">Ouvrir</button><div id="verrouMsg"></div></form>';
+    document.body.appendChild(d);
+    setTimeout(function () { document.getElementById('verrouCode').focus(); }, 50);
+  });
+})();
+</script>
+<style>
+html.verrou body > :not(#verrou) { display: none !important; }
+#verrou { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--fond, #F2F4F1); padding: 1rem; z-index: 9999; }
+#verrou form { background: var(--surface, #fff); color: var(--encre, #17212B); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.12); padding: 2rem; width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: .8rem; font-family: Barlow, system-ui, sans-serif; }
+#verrou h1 { margin: 0; font-size: 22px; }
+#verrouCode { font-size: 24px; letter-spacing: 6px; text-align: center; width: 160px; padding: .5rem; border: 2px solid var(--trait, #D9DED8); border-radius: 10px; background: transparent; color: inherit; }
+#verrou button { font: inherit; font-weight: 600; background: var(--bleu, #1E5DBA); color: #fff; border: 0; border-radius: 10px; padding: .55rem 1.4rem; cursor: pointer; }
+#verrouMsg { min-height: 1.2em; color: var(--rouge, #CC3A2E); font-weight: 600; font-size: 14px; }
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mes applis EPS | Florian Eude, collège Yves du Manoir</title>
 <meta name="theme-color" content="#F2F4F1">
