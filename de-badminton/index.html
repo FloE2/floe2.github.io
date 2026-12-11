@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dé Bonus / Malus – Badminton</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+    --bonus: #16a34a; --bonus-l: #dcfce7; --malus: #dc2626; --malus-l: #fee2e2;
+    --accent: var(--bonus); --accent-l: var(--bonus-l);
+  }
+  body.malus { --accent: var(--malus); --accent-l: var(--malus-l); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  header { width: 100%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; gap: 12px; }
+  h1 { font-size: 1.3rem; margin: 0; }
+  .icon-btn { background: var(--card); color: var(--text); border: 1px solid #334155; border-radius: 10px; padding: 8px 14px; font-size: 0.95rem; cursor: pointer; }
+  .icon-btn:hover { background: #334155; }
+
+  .modes { display: flex; background: var(--card); border-radius: 999px; padding: 6px; gap: 6px; margin-top: 8px; }
+  .modes button { border: 0; border-radius: 999px; padding: 12px 28px; font-size: 1.1rem; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); transition: .2s; }
+  .modes button.on.b { background: var(--bonus); color: #fff; }
+  .modes button.on.m { background: var(--malus); color: #fff; }
+
+  .scene { width: 170px; height: 170px; perspective: 800px; margin: 48px auto 36px; cursor: pointer; }
+  .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1.6s cubic-bezier(.2,.8,.25,1); }
+  .face { position: absolute; inset: 0; border-radius: 22px; background: #fff; border: 4px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 76px; box-shadow: inset 0 0 25px rgba(0,0,0,.12); backface-visibility: hidden; }
+  .f0 { transform: translateZ(85px); }
+  .f1 { transform: rotateY(180deg) translateZ(85px); }
+  .f2 { transform: rotateY(90deg) translateZ(85px); }
+  .f3 { transform: rotateY(-90deg) translateZ(85px); }
+  .f4 { transform: rotateX(90deg) translateZ(85px); }
+  .f5 { transform: rotateX(-90deg) translateZ(85px); }
+
+  .roll { border: 0; background: var(--accent); color: #fff; font-size: 1.4rem; font-weight: 800; padding: 16px 48px; border-radius: 16px; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.35); transition: transform .1s; }
+  .roll:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .roll:disabled { opacity: .6; cursor: wait; }
+
+  .result { width: min(92vw, 620px); margin: 28px 20px; background: var(--accent-l); color: #0f172a; border-left: 10px solid var(--accent); border-radius: 16px; padding: 20px 24px; min-height: 120px; opacity: 0; transform: translateY(10px); transition: .35s; }
+  .result.show { opacity: 1; transform: none; }
+  .result .tag { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .result h2 { margin: 6px 0 8px; font-size: 1.6rem; }
+  .result p { margin: 0; font-size: 1.15rem; line-height: 1.45; }
+
+  .hist { width: min(92vw, 620px); color: var(--muted); font-size: .9rem; margin-bottom: 30px; }
+  .hist span { display: inline-block; background: var(--card); border-radius: 8px; padding: 4px 8px; margin: 3px; }
+
+  /* Panneau d'édition */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 12px; z-index: 10; }
+  .overlay.open { display: flex; }
+  .panel { background: #fff; color: #0f172a; width: min(100%, 820px); border-radius: 18px; padding: 22px; }
+  .panel h2 { margin: 0 0 4px; }
+  .panel .note { color: #64748b; font-size: .9rem; margin: 0 0 16px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs button { flex: 1; border: 2px solid #e2e8f0; background: #f8fafc; border-radius: 10px; padding: 10px; font-weight: 700; cursor: pointer; }
+  .tabs button.on.b { border-color: var(--bonus); background: var(--bonus-l); }
+  .tabs button.on.m { border-color: var(--malus); background: var(--malus-l); }
+  .row { display: grid; grid-template-columns: 30px 64px 1fr; gap: 8px; align-items: start; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+  .row .n { font-weight: 800; color: #94a3b8; padding-top: 10px; text-align: center; }
+  .row input, .row textarea { width: 100%; font: inherit; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; }
+  .row .emo { text-align: center; font-size: 1.5rem; padding: 4px; }
+  .row textarea { resize: vertical; min-height: 44px; margin-top: 6px; }
+  .row .ttl { font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; }
+  .actions button { border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 700; cursor: pointer; }
+  .save { background: #2563eb; color: #fff; }
+  .reset { background: #f1f5f9; color: #334155; }
+  .close { background: #0f172a; color: #fff; }
+
+  @media (max-width: 520px) {
+    .modes button { padding: 10px 18px; }
+    .scene { width: 140px; height: 140px; }
+    .face { font-size: 62px; }
+    .f0 { transform: translateZ(70px); } .f1 { transform: rotateY(180deg) translateZ(70px); }
+    .f2 { transform: rotateY(90deg) translateZ(70px); } .f3 { transform: rotateY(-90deg) translateZ(70px); }
+    .f4 { transform: rotateX(90deg) translateZ(70px); } .f5 { transform: rotateX(-90deg) translateZ(70px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏸 Dé Bonus / Malus</h1>
+  <button class="icon-btn" id="editBtn">✏️ Modifier les faces</button>
+</header>
+
+<div class="modes">
+  <button class="b on" data-mode="bonus">🍀 Bonus</button>
+  <button class="m" data-mode="malus">💀 Malus</button>
+</div>
+
+<div class="scene" id="scene" title="Clique pour lancer">
+  <div class="cube" id="cube">
+    <div class="face f0"></div><div class="face f1"></div><div class="face f2"></div>
+    <div class="face f3"></div><div class="face f4"></div><div class="face f5"></div>
+  </div>
+</div>
+
+<button class="roll" id="rollBtn">🎲 Lancer le dé</button>
+
+<div class="result" id="result">
+  <div class="tag" id="rTag"></div>
+  <h2 id="rTitle"></h2>
+  <p id="rDesc"></p>
+</div>
+
+<div class="hist" id="hist"></div>
+
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <h2>✏️ Modifier les faces du dé</h2>
+    <p class="note">6 faces par mode. Les changements sont enregistrés sur cet appareil (navigateur).</p>
+    <div class="tabs">
+      <button class="b on" data-tab="bonus">🍀 Faces bonus</button>
+      <button class="m" data-tab="malus">💀 Faces malus</button>
+    </div>
+    <div id="rows"></div>
+    <div class="actions">
+      <button class="reset" id="resetBtn">↺ Revenir aux faces d'origine</button>
+      <div style="display:flex; gap:10px">
+        <button class="close" id="closeBtn">Annuler</button>
+        <button class="save" id="saveBtn">💾 Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAUT = {
+  bonus: [
+    { e: "🎁", t: "Avance au score", d: "Tu commences le match en menant 2 à 0." },
+    { e: "🔁", t: "Seconde chance", d: "Une fois dans le match, tu peux faire rejouer un point que tu as perdu." },
+    { e: "🛡️", t: "Bouclier", d: "Les volants de ton adversaire qui tombent dans tes couloirs latéraux sont faute." },
+    { e: "💥", t: "Smash en or", d: "Chaque smash gagnant que tu réussis rapporte 2 points." },
+    { e: "🏸", t: "Maître du service", d: "Tu sers pendant les 5 premiers points, quel que soit le score." },
+    { e: "🎯", t: "Zone jackpot", d: "Un volant gagnant qui tombe entre la ligne de fond et la ligne de service double adverse vaut 2 points." }
+  ],
+  malus: [
+    { e: "🐢", t: "Départ retardé", d: "Ton adversaire commence le match en menant 2 à 0." },
+    { e: "✋", t: "Main faible", d: "Tu joues les 3 premiers points avec ta main non dominante." },
+    { e: "🚫", t: "Smash interdit", d: "Tu n'as pas le droit de smasher pendant tout le match (smash = point perdu)." },
+    { e: "📏", t: "Terrain agrandi", d: "Les volants adverses qui tombent dans tes couloirs latéraux (zone double) sont bons." },
+    { e: "🔄", t: "Service adverse", d: "Ton adversaire sert pendant les 5 premiers points, quel que soit le score." },
+    { e: "⚠️", t: "Service sous pression", d: "Chaque faute de service que tu commets donne 2 points à ton adversaire." }
+  ]
+};
+const CLE = "de-badminton-faces-v1";
+
+function charger() {
+  try {
+    const s = JSON.parse(localStorage.getItem(CLE));
+    if (s && s.bonus && s.malus && s.bonus.length === 6 && s.malus.length === 6) return s;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAUT));
+}
+function enregistrer(f) { try { localStorage.setItem(CLE, JSON.stringify(f)); } catch (e) {} }
+
+let faces = charger();
+let mode = "bonus";
+let rx = -20, ry = 25, lancement = false;
+const historique = [];
+
+const cube = document.getElementById("cube");
+const faceEls = [...cube.querySelectorAll(".face")];
+// Rotation du cube qui montre la face i de face
+const VUE = [[0,0],[0,-180],[0,-90],[0,90],[-90,0],[90,0]];
+
+function dessinerDe() { faceEls.forEach((el, i) => el.textContent = faces[mode][i].e); }
+function appliquer() { cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; }
+
+function changerMode(m) {
+  if (lancement) return;
+  mode = m;
+  document.body.classList.toggle("malus", m === "malus");
+  document.querySelectorAll(".modes button").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  document.getElementById("result").classList.remove("show");
+  dessinerDe();
+}
+
+function lancer() {
+  if (lancement) return;
+  lancement = true;
+  document.getElementById("rollBtn").disabled = true;
+  document.getElementById("result").classList.remove("show");
+  const i = Math.floor(Math.random() * 6);
+  const [vx, vy] = VUE[i];
+  const tours = 2 + Math.floor(Math.random() * 2);
+  rx = (Math.ceil(rx / 360) + tours) * 360 + vx;
+  ry = (Math.ceil(ry / 360) + tours + 1) * 360 + vy;
+  appliquer();
+  setTimeout(() => {
+    const f = faces[mode][i];
+    document.getElementById("rTag").textContent = mode === "bonus" ? "🍀 Bonus" : "💀 Malus";
+    document.getElementById("rTitle").textContent = f.e + " " + f.t;
+    document.getElementById("rDesc").textContent = f.d;
+    document.getElementById("result").classList.add("show");
+    historique.unshift((mode === "bonus" ? "🍀 " : "💀 ") + f.e + " " + f.t);
+    if (historique.length > 8) historique.pop();
+    document.getElementById("hist").innerHTML = "Derniers lancers : " + historique.map(h => `<span>${h.replace(/</g,"&lt;")}</span>`).join("");
+    lancement = false;
+    document.getElementById("rollBtn").disabled = false;
+  }, 1650);
+}
+
+/* ---- Édition ---- */
+let brouillon, onglet = "bonus";
+function lireLignes() {
+  document.querySelectorAll("#rows .row").forEach((r, i) => {
+    brouillon[onglet][i] = {
+      e: r.querySelector(".emo").value.trim() || "🎲",
+      t: r.querySelector(".ttl").value.trim() || "Face " + (i + 1),
+      d: r.querySelector("textarea").value.trim()
+    };
+  });
+}
+function afficherLignes() {
+  const box = document.getElementById("rows");
+  box.innerHTML = "";
+  brouillon[onglet].forEach((f, i) => {
+    const r = document.createElement("div");
+    r.className = "row";
+    r.innerHTML = `<div class="n">${i + 1}</div>
+      <input class="emo" maxlength="4" aria-label="Emoji">
+      <div><input class="ttl" placeholder="Titre" aria-label="Titre"><textarea placeholder="Règle expliquée aux élèves" aria-label="Description"></textarea></div>`;
+    r.querySelector(".emo").value = f.e;
+    r.querySelector(".ttl").value = f.t;
+    r.querySelector("textarea").value = f.d;
+    box.appendChild(r);
+  });
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === onglet));
+}
+function ouvrir() {
+  brouillon = JSON.parse(JSON.stringify(faces));
+  onglet = mode;
+  afficherLignes();
+  document.getElementById("overlay").classList.add("open");
+}
+function fermer() { document.getElementById("overlay").classList.remove("open"); }
+
+document.querySelectorAll(".modes button").forEach(b => b.onclick = () => changerMode(b.dataset.mode));
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { lireLignes(); onglet = b.dataset.tab; afficherLignes(); });
+document.getElementById("rollBtn").onclick = lancer;
+document.getElementById("scene").onclick = lancer;
+document.getElementById("editBtn").onclick = ouvrir;
+document.getElementById("closeBtn").onclick = fermer;
+document.getElementById("saveBtn").onclick = () => { lireLignes(); faces = brouillon; enregistrer(faces); dessinerDe(); fermer(); };
+document.getElementById("resetBtn").onclick = () => {
+  if (!confirm("Remettre les 12 faces d'origine (bonus et malus) ?")) return;
+  brouillon = JSON.parse(JSON.stringify(DEFAUT));
+  afficherLignes();
+};
+document.addEventListener("keydown", e => { if (e.code === "Space" && !document.getElementById("overlay").classList.contains("open")) { e.preventDefault(); lancer(); } });
+
+dessinerDe();
+appliquer();
+</script>
+</body>
+</html>
