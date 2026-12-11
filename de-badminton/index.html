@@ -23,15 +23,15 @@
   .modes button.on.b { background: var(--bonus); color: #fff; }
   .modes button.on.m { background: var(--malus); color: #fff; }
 
-  .scene { width: 340px; height: 340px; perspective: 1400px; margin: 70px auto 60px; cursor: pointer; }
+  .scene { --s: min(250px, 36vh, 70vw); width: var(--s); height: var(--s); perspective: 1200px; margin: 50px auto 44px; cursor: pointer; }
   .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1.6s cubic-bezier(.2,.8,.25,1); }
-  .face { position: absolute; inset: 0; border-radius: 40px; background: #fff; border: 7px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 160px; box-shadow: inset 0 0 25px rgba(0,0,0,.12); backface-visibility: hidden; }
-  .f0 { transform: translateZ(170px); }
-  .f1 { transform: rotateY(180deg) translateZ(170px); }
-  .f2 { transform: rotateY(90deg) translateZ(170px); }
-  .f3 { transform: rotateY(-90deg) translateZ(170px); }
-  .f4 { transform: rotateX(90deg) translateZ(170px); }
-  .f5 { transform: rotateX(-90deg) translateZ(170px); }
+  .face { position: absolute; inset: 0; border-radius: calc(var(--s) * .12); background: #fff; border: 6px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: calc(var(--s) * .47); box-shadow: inset 0 0 25px rgba(0,0,0,.12); backface-visibility: hidden; }
+  .f0 { transform: translateZ(calc(var(--s) / 2)); }
+  .f1 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+  .f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+  .f3 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+  .f4 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+  .f5 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
 
   .roll { border: 0; background: var(--accent); color: #fff; font-size: 1.4rem; font-weight: 800; padding: 16px 48px; border-radius: 16px; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.35); transition: transform .1s; }
   .roll:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
@@ -70,11 +70,6 @@
 
   @media (max-width: 520px) {
     .modes button { padding: 10px 18px; }
-    .scene { width: 260px; height: 260px; }
-    .face { font-size: 120px; border-radius: 30px; }
-    .f0 { transform: translateZ(130px); } .f1 { transform: rotateY(180deg) translateZ(130px); }
-    .f2 { transform: rotateY(90deg) translateZ(130px); } .f3 { transform: rotateY(-90deg) translateZ(130px); }
-    .f4 { transform: rotateX(90deg) translateZ(130px); } .f5 { transform: rotateX(-90deg) translateZ(130px); }
   }
 </style>
 </head>
